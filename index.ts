@@ -96,6 +96,14 @@ const BOLD = "\x1b[1m";
 const CYAN = "\x1b[36m";
 const RESET = "\x1b[0m";
 
+function spotifySearch(query: string): string {
+  return `spotify:search:${encodeURIComponent(query)}`;
+}
+
+function hyperlink(url: string, text: string): string {
+  return `\x1b]8;;${url}\x1b\\${text}\x1b]8;;\x1b\\`;
+}
+
 async function main() {
   const registered = await getRegistered();
   const now = new Date();
@@ -116,8 +124,14 @@ async function main() {
       const artist = t.artist["#text"];
       const name = t.name;
       const album = t.album["#text"];
-      const albumPart = album ? `  ${DIM}[${album}]${RESET}` : "";
-      console.log(`  ${DIM}${time}${RESET}  ${artist} — ${name}${albumPart}`);
+      const artistLink = hyperlink(spotifySearch(artist), artist);
+      const trackLink = hyperlink(spotifySearch(name), name);
+      const albumPart = album
+        ? `  ${DIM}[${hyperlink(spotifySearch(album), album)}]${RESET}`
+        : "";
+      console.log(
+        `  ${DIM}${time}${RESET}  ${artistLink} — ${trackLink}${albumPart}`,
+      );
     }
     console.log();
     return;
