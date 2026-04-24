@@ -8,7 +8,7 @@ Pick a random day from your Last.fm scrobbles and print every track you played t
 
 - Picks a random date between your Last.fm registration date and today (retries up to 20 times if the chosen day has no scrobbles)
 - Lists every track for that day in chronological order (time, artist, track, album)
-- Each field is an OSC 8 hyperlink: on supported terminals (iTerm2, Ghostty, WezTerm, kitty, etc.) Cmd/Ctrl+click opens a Spotify app search for that artist, track, or album independently
+- Each field is an OSC 8 hyperlink: on supported terminals (iTerm2, Ghostty, WezTerm, kitty, etc.) Cmd/Ctrl+click opens a Spotify app search — the artist alone, or the artist paired with the track or album for precise matching
 
 ## Demo
 

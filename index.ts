@@ -125,9 +125,9 @@ async function main() {
       const name = t.name;
       const album = t.album["#text"];
       const artistLink = hyperlink(spotifySearch(artist), artist);
-      const trackLink = hyperlink(spotifySearch(name), name);
+      const trackLink = hyperlink(spotifySearch(`${artist} ${name}`), name);
       const albumPart = album
-        ? `  ${DIM}[${hyperlink(spotifySearch(album), album)}]${RESET}`
+        ? `  ${DIM}[${hyperlink(spotifySearch(`${artist} ${album}`), album)}]${RESET}`
         : "";
       console.log(
         `  ${DIM}${time}${RESET}  ${artistLink} — ${trackLink}${albumPart}`,
